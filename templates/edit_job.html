@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Редактировать работу</h2>
+
+        <div class="card bg-secondary">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="job" class="form-label">Описание работы *</label>
+                        <textarea class="form-control" id="job" name="job" rows="3" required>{{ job.job }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="work_size" class="form-label">Объем работы (часы)</label>
+                        <input type="number" class="form-control" id="work_size" name="work_size" min="1"
+                               value="{{ job.work_size if job.work_size else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="collaborators" class="form-label">Участники (ID через запятую)</label>
+                        <input type="text" class="form-control" id="collaborators" name="collaborators"
+                               value="{{ job.collaborators if job.collaborators else '' }}"
+                               placeholder="Пример: 2, 3, 5">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="start_date" class="form-label">Дата начала</label>
+                        <input type="date" class="form-control" id="start_date" name="start_date"
+                               value="{{ job.start_date.strftime('%Y-%m-%d') if job.start_date else '' }}">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="end_date" class="form-label">Дата окончания</label>
+                        <input type="date" class="form-control" id="end_date" name="end_date"
+                               value="{{ job.end_date.strftime('%Y-%m-%d') if job.end_date else '' }}">
+                    </div>
+
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="is_finished" name="is_finished"
+                               {{ 'checked' if job.is_finished else '' }}>
+                        <label class="form-check-label" for="is_finished">Работа завершена</label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        <a href="/" class="btn btn-outline-light">На главную</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">Категории работ</h2>
+
+        <div class="row">
+            <div class="col-md-8 mb-4">
+                <h4 class="mb-3">Существующие категории</h4>
+
+                {% if categories %}
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-sm">
+                        <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th class="col-name">Название</th>
+                            <th class="col-description">Описание</th>
+                            <th class="col-count">Кол-во работ</th>
+                            <th class="col-actions">Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for category in categories %}
+                        <tr>
+                            <td class="col-id">{{ category.id }}</td>
+                            <td class="col-name">
+                                <strong>{{ category.name }}</strong>
+                            </td>
+                            <td class="col-description">
+                                {{ category.description if category.description else '-' }}
+                            </td>
+                            <td class="col-count">
+                                <span class="badge bg-primary">{{ category.jobs|length }}</span>
+                            </td>
+                            <td class="col-actions">
+                                <form method="POST" style="display: inline;">
+                                    <input type="hidden" name="delete_id" value="{{ category.id }}">
+                                    <button type="submit" class="btn btn-danger btn-sm"
+                                            onclick="return confirm('Удалить эту категорию?')">
+                                        Удалить
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Нет категорий в базе данных
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-secondary">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Новая категория</h4>
+
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Название категории *</label>
+                                <input type="text" class="form-control" id="name" name="name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="description" class="form-label">Описание</label>
+                                <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Добавить категорию</button>
+                                <a href="/" class="btn btn-outline-light">На главную</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

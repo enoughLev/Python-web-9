@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2 class="mb-4">Пользователи</h2>
+
+        {% if users %}
+        <div class="table-responsive">
+            <table class="table table-dark table-striped">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Фамилия</th>
+                    <th>Имя</th>
+                    <th>Возраст</th>
+                    <th>Должность</th>
+                    <th>Профессия</th>
+                    <th>Адрес</th>
+                    <th>Email</th>
+                    <th>Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.id }}</td>
+                    <td>{{ user.surname }}</td>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.age if user.age else '-' }}</td>
+                    <td>{{ user.position if user.position else '-' }}</td>
+                    <td>{{ user.speciality if user.speciality else '-' }}</td>
+                    <td>{{ user.address if user.address else '-' }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        <form method="POST" style="display: inline;">
+                            <input type="hidden" name="delete_id" value="{{ user.id }}">
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Удалить
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            Нет пользователей в базе данных
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-secondary">
+            <div class="card-body">
+                <h4 class="card-title mb-4">Регистрация</h4>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="surname" class="form-label">Фамилия *</label>
+                        <input type="text" class="form-control" id="surname" name="surname" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Имя *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="age" class="form-label">Возраст</label>
+                        <input type="number" class="form-control" id="age" name="age" min="18" max="100">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="position" class="form-label">Должность</label>
+                        <input type="text" class="form-control" id="position" name="position">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="speciality" class="form-label">Профессия</label>
+                        <input type="text" class="form-control" id="speciality" name="speciality">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="address" class="form-label">Адрес</label>
+                        <input type="text" class="form-control" id="address" name="address"
+                               placeholder="Пример: Модуль 1, Каюта 101">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label">Пароль *</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="confirm_password" class="form-label">Подтверждение пароля *</label>
+                        <input type="password" class="form-control" id="confirm_password" name="confirm_password"
+                               required>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Зарегистрировать</button>
+                        <a href="/" class="btn btn-outline-light">На главную</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

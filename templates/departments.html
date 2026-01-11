@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-12">
+        <h2 class="text-center mb-4">Отделы</h2>
+
+        <div class="row">
+            <div class="col-md-8 mb-4">
+                <h4 class="mb-3">Существующие отделы</h4>
+
+                {% if departments %}
+                <div class="table-responsive">
+                    <table class="table table-dark table-striped table-sm">
+                        <thead>
+                        <tr>
+                            <th class="col-id">ID</th>
+                            <th class="col-title">Название</th>
+                            <th class="col-chief">Руководитель</th>
+                            <th class="col-members">Участники</th>
+                            <th class="col-email">Email</th>
+                            <th class="col-actions">Действия</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for dept in departments %}
+                        <tr>
+                            <td class="col-id">{{ dept.id }}</td>
+                            <td class="col-title">{{ dept.title }}</td>
+                            <td class="col-chief">
+                                {% if dept.chief_user %}
+                                {{ dept.chief_user.surname }} {{ dept.chief_user.name }}<br>
+                                <small class="text-muted">ID: {{ dept.chief }}</small>
+                                {% else %}
+                                ID: {{ dept.chief }}
+                                {% endif %}
+                            </td>
+                            <td class="col-members">
+                                <span class="members-text">{{ dept.members if dept.members else '-' }}</span>
+                            </td>
+                            <td class="col-email">{{ dept.email if dept.email else '-' }}</td>
+                            <td class="col-actions">
+                                {% if session.user_id and (session.user_id == dept.chief or session.user_id == 1) %}
+                                <div class="d-flex flex-column gap-1">
+                                    <a href="/edit_department/{{ dept.id }}" class="btn btn-warning btn-sm">Изменить</a>
+                                    <form method="POST" action="/departments">
+                                        <input type="hidden" name="delete_id" value="{{ dept.id }}">
+                                        <button type="submit" class="btn btn-danger btn-sm w-100"
+                                                onclick="return confirm('Удалить этот отдел?')">
+                                            Удалить
+                                        </button>
+                                    </form>
+                                </div>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    Нет отделов в базе данных
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="col-md-4">
+                <div class="card bg-secondary">
+                    <div class="card-body">
+                        <h4 class="card-title mb-4">Новый отдел</h4>
+
+                        <form method="POST">
+                            <div class="mb-3">
+                                <label for="title" class="form-label">Название отдела *</label>
+                                <input type="text" class="form-control" id="title" name="title" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="chief" class="form-label">Руководитель *</label>
+                                <select class="form-control" id="chief" name="chief" required>
+                                    <option value="">Выберите руководителя</option>
+                                    {% for user in users %}
+                                    <option value="{{ user.id }}">{{ user.surname }} {{ user.name }} (ID: {{ user.id
+                                        }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="members" class="form-label">Участники (ID через запятую)</label>
+                                <input type="text" class="form-control" id="members" name="members"
+                                       placeholder="Пример: 2, 3, 5">
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email отдела</label>
+                                <input type="email" class="form-control" id="email" name="email">
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary">Добавить отдел</button>
+                                <a href="/" class="btn btn-outline-light">На главную</a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

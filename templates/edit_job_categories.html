@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Редактировать категории работы</h2>
+
+        <div class="card bg-secondary mb-4">
+            <div class="card-body">
+                <h5>Работа: {{ job.job }}</h5>
+                <p class="mb-0">Руководитель:
+                    {% if job.leader %}
+                    {{ job.leader.surname }} {{ job.leader.name }}
+                    {% else %}
+                    ID: {{ job.team_leader }}
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+
+        <div class="card bg-secondary">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Выберите категории:</label>
+                        <div class="row">
+                            {% for category in categories %}
+                            <div class="col-md-6 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                           id="category_{{ category.id }}"
+                                           name="categories"
+                                           value="{{ category.id }}"
+                                           {% if category in job.categories %}checked{% endif %}>
+                                    <label class="form-check-label" for="category_{{ category.id }}">
+                                        <strong>{{ category.name }}</strong>
+                                        {% if category.description %}
+                                        <br><small class="text-muted">{{ category.description }}</small>
+                                        {% endif %}
+                                    </label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        <a href="/" class="btn btn-outline-light">На главную</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

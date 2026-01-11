@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="text-center mb-4">Редактировать отдел</h2>
+
+        <div class="card bg-secondary">
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Название отдела *</label>
+                        <input type="text" class="form-control" id="title" name="title"
+                               value="{{ department.title }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="chief" class="form-label">Руководитель *</label>
+                        <select class="form-control" id="chief" name="chief" required>
+                            <option value="">Выберите руководителя</option>
+                            {% for user in users %}
+                            <option value="{{ user.id }}"
+                                    {% if user.id== department.chief %}selected{% endif %}>
+                                {{ user.surname }} {{ user.name }} (ID: {{ user.id }})
+                            </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="members" class="form-label">Участники (ID через запятую)</label>
+                        <input type="text" class="form-control" id="members" name="members"
+                               value="{{ department.members if department.members else '' }}"
+                               placeholder="Пример: 2, 3, 5">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email отдела</label>
+                        <input type="email" class="form-control" id="email" name="email"
+                               value="{{ department.email if department.email else '' }}">
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+                        <a href="/departments" class="btn btn-outline-light">К отделам</a>
+                        <a href="/" class="btn btn-outline-secondary">На главную</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
